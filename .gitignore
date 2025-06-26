@@ -1,0 +1,44 @@
+# Dependências
+/node_modules
+
+# Produção
+/.next
+/out
+
+# Arquivos de ambiente
+.env*
+
+# Prisma
+/prisma/migrations/**/migration.sql
+/prisma/migrations/**/migration_lock.toml
+/prisma/*.db
+
+# IDE/Editor
+.vscode
+
+# Build
+.next
+dist
+
+# TypeScript
+*.tsbuildinfo
+
+# Arquivos específicos do Next.js
+.next/cache/
+
+# Arquivos de configuração local
+components.json
+assets.json
+
+# Cache do ESLint
+.eslintcache
+
+# Cache do Prettier
+.prettiercache
+
+# Arquivos temporários
+*.tmp
+*.temp
+
+# Configurações pessoais
+cronograma_desenvolvimento.md
