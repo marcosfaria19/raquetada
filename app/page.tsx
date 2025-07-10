@@ -1,6 +1,7 @@
 "use client";
 
 import { Filter, Plus, Search } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
 import { useCallback, useEffect, useState } from "react";
@@ -125,8 +126,9 @@ export default function HomePage() {
 			<main className="container mx-auto max-w-6xl px-4 py-8">
 				{/* Welcome Section */}
 				<div className="mb-8">
-					<h1 className="text-3xl font-bold mb-2">
-						Bem-vindo, {session?.user?.name}! 🏐
+					<h1 className="text-3xl font-bold mb-2 flex items-center gap-2">
+						Olá, {session?.user?.name?.split(" ")[0]}!{" "}
+						<Image src="/assets/bola.png" alt="Bola" width={40} height={40} />
 					</h1>
 					<p className="text-muted-foreground">
 						Acompanhe todos os jogos, resultados e classificação do nosso

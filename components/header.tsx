@@ -37,13 +37,13 @@ export function Header() {
 					{/* Logo */}
 					<Link href="/" className="flex items-center space-x-2">
 						<Image
-							src="./assets/brasao-sm.png"
+							src="./assets/brasao.png"
 							alt="Brasão"
 							width={32}
-							height={36}
-							className="h-9 w-8"
+							height={32}
+							className="h-8 w-8"
 						/>
-						<span className="font-bold text-xs sm:text-xs md:text-xl lg:text-xl bg-ocean-gradient bg-clip-text text-transparent">
+						<span className="font-bold text-xs sm:text-xs md:text-xl lg:text-xl text-muted-foreground">
 							1ª Raquetada Faria
 						</span>
 					</Link>

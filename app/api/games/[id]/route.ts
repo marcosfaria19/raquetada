@@ -1,10 +1,14 @@
+// app/api/games/[id]/route.ts
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { prisma } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
-export async function GET({ params }: { params: { id: string } }) {
+export async function GET(
+	_request: Request,
+	{ params }: { params: { id: string } },
+) {
 	try {
 		const session = await getServerSession();
 		if (!session) {

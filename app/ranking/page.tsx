@@ -1,6 +1,7 @@
 "use client";
 
-import { Award, Medal, TrendingUp, Trophy, Users } from "lucide-react";
+import { Award, Medal, Trophy } from "lucide-react";
+import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import { Header } from "@/components/header";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -49,7 +50,7 @@ export default function RankingPage() {
 
 	const getRankBadge = (position: number) => {
 		if (position === 1)
-			return <Badge className="bg-yellow-500">1º Lugar</Badge>;
+			return <Badge className=" bg-yellow-500">1º Lugar</Badge>;
 		if (position === 2) return <Badge className="bg-gray-400">2º Lugar</Badge>;
 		if (position === 3) return <Badge className="bg-amber-600">3º Lugar</Badge>;
 		return <Badge variant="outline">{position}º Lugar</Badge>;
@@ -79,45 +80,18 @@ export default function RankingPage() {
 
 			<main className="container mx-auto max-w-4xl px-4 py-8">
 				{/* Header */}
-				<div className="mb-8 text-center">
-					<div className="text-6xl mb-4">🏆</div>
+				<div className="mb-8 text-center flex flex-col items-center">
+					<Image
+						src="/assets/brasao.png"
+						alt="Brasão Faria"
+						width={200}
+						height={200}
+					/>
+
 					<h1 className="text-3xl font-bold mb-2">Classificação Geral</h1>
 					<p className="text-muted-foreground">
 						Ranking baseado em vitórias, derrotas e aproveitamento
 					</p>
-				</div>
-
-				{/* Stats Overview */}
-				<div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-					<Card>
-						<CardContent className="p-6 text-center">
-							<Users className="h-8 w-8 mx-auto mb-2 text-primary" />
-							<div className="text-2xl font-bold">{ranking.length}</div>
-							<p className="text-sm text-muted-foreground">Jogadores Ativos</p>
-						</CardContent>
-					</Card>
-
-					<Card>
-						<CardContent className="p-6 text-center">
-							<TrendingUp className="h-8 w-8 mx-auto mb-2 text-success" />
-							<div className="text-2xl font-bold">
-								{ranking.reduce((acc, player) => acc + player.gamesPlayed, 0)}
-							</div>
-							<p className="text-sm text-muted-foreground">Jogos Disputados</p>
-						</CardContent>
-					</Card>
-
-					<Card>
-						<CardContent className="p-6 text-center">
-							<Trophy className="h-8 w-8 mx-auto mb-2 text-secondary" />
-							<div className="text-2xl font-bold">
-								{ranking.length > 0 ? Math.round(ranking[0].winRate) : 0}%
-							</div>
-							<p className="text-sm text-muted-foreground">
-								Melhor Aproveitamento
-							</p>
-						</CardContent>
-					</Card>
 				</div>
 
 				{/* Ranking List */}
@@ -142,16 +116,14 @@ export default function RankingPage() {
 									<div className="flex-1 min-w-0">
 										<div className="flex items-center space-x-3 mb-2">
 											<Avatar className="h-12 w-12">
-												<AvatarImage
-													src={`https://i.pinimg.com/originals/68/ef/5f/68ef5f4a27df7207bb40019684526a37.jpg`}
-												/>
+												<AvatarImage src={player.image} />
 												<AvatarFallback>
 													{player.playerId.charAt(0).toUpperCase()}
 												</AvatarFallback>
 											</Avatar>
 											<div>
 												<h3 className="font-semibold text-lg">
-													Jogador #{player.playerId}
+													{player.playerId}
 												</h3>
 												{getRankBadge(player.ranking)}
 											</div>
