@@ -10,6 +10,7 @@ import {
 	Trophy,
 	X,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { signOut, useSession } from "next-auth/react";
 import { useTheme } from "next-themes";
@@ -35,9 +36,15 @@ export function Header() {
 				<div className="flex h-16 items-center justify-between">
 					{/* Logo */}
 					<Link href="/" className="flex items-center space-x-2">
-						<span className="text-2xl">🏐</span>
-						<span className="font-bold text-xl bg-ocean-gradient bg-clip-text text-transparent">
-							Beach Tennis
+						<Image
+							src="./assets/brasao-sm.png"
+							alt="Brasão"
+							width={32}
+							height={36}
+							className="h-9 w-8"
+						/>
+						<span className="font-bold text-xs sm:text-xs md:text-xl lg:text-xl bg-ocean-gradient bg-clip-text text-transparent">
+							1ª Raquetada Faria
 						</span>
 					</Link>
 
