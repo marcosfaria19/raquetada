@@ -111,8 +111,8 @@ const games = [
 		date: new Date("2025-07-12T14:40:00Z"), // 11:40 GMT-3
 	},
 	{
-		player1: "Ana",
-		player2: "Eli",
+		player1: "Cris",
+		player2: "Marcos",
 		player3: "Carlos",
 		player4: "Juliana",
 		date: new Date("2025-07-12T15:00:00Z"), // 12:00 GMT-3
