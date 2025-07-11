@@ -77,7 +77,7 @@ export default function LoginPageVersion2() {
         <Button
           onClick={handleGoogleSignIn}
           disabled={isLoading}
-          className="w-full max-w-xs py-4 md:py-5 rounded-full bg-gradient-to-r from-orange-400 to-pink-500 text-white hover:from-orange-500 hover:to-pink-600 transition-all shadow-xl hover:shadow-orange-300/50 dark:hover:shadow-orange-900/40 font-bold text-xl flex items-center justify-center mx-auto"
+          className="w-full max-w-xs py-4 md:py-5 rounded-full bg-gradient-to-r from-orange-400 to-pink-500 text-white hover:from-orange-500 hover:to-pink-600 transition-all shadow-xl hover:shadow-orange-300/50 dark:hover:shadow-orange-900/40 font-bold text-lg flex items-center justify-center mx-auto"
         >
           {isLoading ? (
             <Loader2 className="h-6 w-6 mr-3 animate-spin" />
