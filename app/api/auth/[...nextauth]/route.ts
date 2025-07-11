@@ -3,6 +3,7 @@
 import { PrismaAdapter } from "@next-auth/prisma-adapter";
 import type { Prisma } from "@prisma/client";
 import NextAuth, { type Session, type User } from "next-auth";
+import type { AdapterUser } from "next-auth/adapters";
 import type { JWT } from "next-auth/jwt";
 import GoogleProvider from "next-auth/providers/google";
 import { prisma } from "@/lib/db";
@@ -126,7 +127,7 @@ const handler = NextAuth({
 				},
 				select: { user: true },
 			});
-			return account?.user ?? null;
+			return (account?.user as AdapterUser) ?? null;
 		},
 	},
 	providers: [
