@@ -43,7 +43,7 @@ export function Header() {
 							height={32}
 							className="h-8 w-8"
 						/>
-						<span className="font-bold text-xs sm:text-xs md:text-xl lg:text-xl text-muted-foreground">
+						<span className="font-bold text-lg sm:text-lg md:text-xl lg:text-xl text-muted-foreground">
 							1ª Raquetada Faria
 						</span>
 					</Link>
