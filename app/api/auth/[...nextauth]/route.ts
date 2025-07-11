@@ -10,32 +10,73 @@ import { prisma } from "@/lib/db";
 const handler = NextAuth({
 	adapter: {
 		...PrismaAdapter(prisma),
-		async createUser(user: User & { email: string }) {
-			const existingUser = await prisma.user.findUnique({
-				where: { email: user.email },
-			});
-
-			if (existingUser) {
-				return prisma.user.update({
-					where: { id: existingUser.id },
-					data: {
-						name: user.name || existingUser.name,
-						image: user.image || existingUser.image,
-						emailVerified: new Date(),
-					},
+		async createUser(user: User & { email?: string }) {
+			// 1. Tentar encontrar por email primeiro
+			if (user.email) {
+				const existingUserByEmail = await prisma.user.findUnique({
+					where: { email: user.email },
 				});
+
+				if (existingUserByEmail) {
+					return prisma.user.update({
+						where: { id: existingUserByEmail.id },
+						data: {
+							name: user.name || existingUserByEmail.name,
+							image: user.image || existingUserByEmail.image,
+							emailVerified: new Date(),
+						},
+					});
+				}
 			}
 
-			return prisma.user.create({
-				data: {
-					email: user.email,
-					name: user.name,
-					image: user.image,
-					emailVerified: new Date(),
-					role: "player",
-					skill: 3,
-				},
-			});
+			// 2. Buscar por correspondência de nome
+			if (user.name) {
+				// Normalizar nomes para comparação
+				const searchName = user.name.toLowerCase().trim();
+
+				const existingUserByName = await prisma.user.findFirst({
+					where: {
+						OR: [
+							{
+								name: {
+									contains: searchName,
+									mode: "insensitive",
+								},
+							},
+							{
+								name: {
+									contains: searchName.split(" ")[0], // Primeiro nome
+									mode: "insensitive",
+								},
+							},
+						],
+					},
+				});
+
+				// 3. Atualizar usuário existente se encontrado
+				if (existingUserByName) {
+					return prisma.user.update({
+						where: { id: existingUserByName.id },
+						data: {
+							email: user.email, // Adiciona email do Google
+							name: user.name, // Atualiza nome completo
+							image: user.image,
+							emailVerified: new Date(),
+						},
+					});
+				}
+			}
+
+			// 4. Criar novo usuário se nenhuma correspondência for encontrada
+			const data: Prisma.UserCreateInput = {
+				name: user.name ?? undefined,
+				email: user.email ?? "", // always provide a string
+				image: user.image ?? undefined,
+				emailVerified: new Date(),
+				role: "player",
+				skill: 3,
+			};
+			return prisma.user.create({ data });
 		},
 		async linkAccount(
 			account: Prisma.AccountCreateInput & {
@@ -71,6 +112,22 @@ const handler = NextAuth({
 				},
 			});
 		},
+		// CORREÇÃO CRÍTICA: Sobrescrever getUserByAccount
+		async getUserByAccount(providerAccountId: {
+			provider: string;
+			providerAccountId: string;
+		}) {
+			const account = await prisma.account.findUnique({
+				where: {
+					provider_providerAccountId: {
+						provider: providerAccountId.provider,
+						providerAccountId: providerAccountId.providerAccountId,
+					},
+				},
+				select: { user: true },
+			});
+			return account?.user ?? null;
+		},
 	},
 	providers: [
 		GoogleProvider({
@@ -83,16 +140,20 @@ const handler = NextAuth({
 		async signIn() {
 			return true;
 		},
-		async session({ session }: { session: Session }) {
-			if (session?.user?.email) {
+		async session({ session, token }: { session: Session; token: JWT }) {
+			// Buscar por ID em vez de email
+			if (token.id) {
 				const dbUser = await prisma.user.findUnique({
-					where: { email: session.user.email },
+					where: { id: token.id as string },
 				});
 
 				if (dbUser) {
 					session.user.id = dbUser.id;
 					session.user.role = dbUser.role;
 					session.user.skill = dbUser.skill;
+					session.user.name = dbUser.name || session.user.name;
+					session.user.email = dbUser.email || session.user.email;
+					session.user.image = dbUser.image || session.user.image;
 				}
 			}
 			return session;
@@ -100,6 +161,8 @@ const handler = NextAuth({
 		async jwt({ token, user }: { token: JWT; user?: User }) {
 			if (user) {
 				token.id = user.id;
+				token.role = user.role;
+				token.skill = user.skill;
 			}
 			return token;
 		},

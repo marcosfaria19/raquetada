@@ -1,7 +1,7 @@
 export interface Player {
 	id: string;
 	name: string;
-	email: string;
+	email?: string;
 	image?: string;
 	role: "player" | "admin";
 	skill: number;
