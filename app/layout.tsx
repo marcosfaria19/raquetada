@@ -8,9 +8,8 @@ import { Toaster } from "@/components/ui/toaster";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-	title: "Beach Tennis App",
-	description:
-		"App especializado em Beach Tennis - Classificação, jogos e comunidade",
+	title: "1a Raquetada Faria",
+	description: "Torneio de Beach Tennis",
 	icons: {
 		icon: "/favicon.ico",
 	},

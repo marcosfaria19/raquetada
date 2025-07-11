@@ -61,9 +61,7 @@
 }
 
 @layer components {
-  .game-card {
-    @apply bg-white dark:bg-gray-800 rounded-xl p-4 shadow-lg border border-gray-200 dark:border-gray-700 hover:shadow-xl transition-all duration-200 hover:-translate-y-1;
-  }
+
 
   .btn-primary {
     @apply bg-ocean-gradient text-white px-6 py-3 rounded-lg font-semibold border-none cursor-pointer hover:shadow-lg transition-all duration-200 hover:scale-105;
@@ -101,4 +99,19 @@
 
 ::-webkit-scrollbar-thumb:hover {
   @apply bg-gray-500 dark:bg-gray-500;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Correção da cor do input alterando com autofill do navegador */
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  transition: background-color 5000s ease-in-out 0s;
+  -webkit-text-fill-color: hsl(var(--foreground)) !important;
 }

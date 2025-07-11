@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatePresence, motion } from "framer-motion"; // Importar motion e AnimatePresence
 import { Filter, Plus, Search } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -59,33 +60,27 @@ export default function HomePage() {
 	const filterGames = useCallback(() => {
 		let filtered = games;
 
-		// Filter by selected player
+		// Filter by selected player (correspondência exata)
 		if (selectedPlayer !== "all") {
+			const lowerSelectedPlayer = selectedPlayer.toLowerCase();
 			filtered = filtered.filter(
 				(game) =>
-					game.player1.name
-						.toLowerCase()
-						.includes(selectedPlayer.toLowerCase()) ||
-					game.player2.name
-						.toLowerCase()
-						.includes(selectedPlayer.toLowerCase()) ||
-					game.player3.name
-						.toLowerCase()
-						.includes(selectedPlayer.toLowerCase()) ||
-					game.player4.name
-						.toLowerCase()
-						.includes(selectedPlayer.toLowerCase()),
+					game.player1.name.toLowerCase() === lowerSelectedPlayer ||
+					game.player2.name.toLowerCase() === lowerSelectedPlayer ||
+					game.player3.name.toLowerCase() === lowerSelectedPlayer ||
+					game.player4.name.toLowerCase() === lowerSelectedPlayer,
 			);
 		}
 
-		// Filter by search term
+		// Filter by search term (correspondência de limite de palavra)
 		if (searchTerm) {
+			const regex = new RegExp(`\\b${searchTerm.toLowerCase()}`, "i"); // 'i' para case-insensitive
 			filtered = filtered.filter(
 				(game) =>
-					game.player1.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-					game.player2.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-					game.player3.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-					game.player4.name.toLowerCase().includes(searchTerm.toLowerCase()),
+					regex.test(game.player1.name) ||
+					regex.test(game.player2.name) ||
+					regex.test(game.player3.name) ||
+					regex.test(game.player4.name),
 			);
 		}
 
@@ -189,11 +184,25 @@ export default function HomePage() {
 						</CardContent>
 					</Card>
 				) : (
-					<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-						{filteredGames.map((game) => (
-							<GameCard key={game.id} game={game} />
-						))}
-					</div>
+					<AnimatePresence>
+						{" "}
+						{/* Adicione AnimatePresence aqui */}
+						<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+							{filteredGames.map((game) => (
+								<motion.div
+									key={game.id} // É crucial ter uma key única para o Framer Motion
+									initial={{ opacity: 0, y: 20 }} // Estado inicial (início da animação)
+									animate={{ opacity: 1, y: 0 }} // Estado de animação (fim da animação)
+									exit={{ opacity: 0, y: -20 }} // Estado de saída (quando o componente é removido)
+									transition={{ duration: 0.3 }} // Duração da transição
+								>
+									<Link href={`/game/${game.id}`}>
+										<GameCard game={game} />
+									</Link>
+								</motion.div>
+							))}
+						</div>
+					</AnimatePresence>
 				)}
 			</main>
 		</div>

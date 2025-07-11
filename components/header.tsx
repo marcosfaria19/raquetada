@@ -37,7 +37,7 @@ export function Header() {
 					{/* Logo */}
 					<Link href="/" className="flex items-center space-x-2">
 						<Image
-							src="./assets/brasao.png"
+							src="/assets/brasao.png"
 							alt="Brasão"
 							width={32}
 							height={32}
