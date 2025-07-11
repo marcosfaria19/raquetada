@@ -7,7 +7,6 @@ import Link from "next/link";
 import { useSession } from "next-auth/react";
 import { useCallback, useEffect, useState } from "react";
 import { GameCard } from "@/components/game-card";
-import { Header } from "@/components/header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -99,7 +98,6 @@ export default function HomePage() {
 	if (loading) {
 		return (
 			<div className="min-h-screen bg-background">
-				<Header />
 				<div className="container mx-auto max-w-6xl px-4 py-8">
 					<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 						{[...Array(6)].map((_, i) => (
@@ -116,8 +114,6 @@ export default function HomePage() {
 
 	return (
 		<div className="min-h-screen bg-background">
-			<Header />
-
 			<main className="container mx-auto max-w-6xl px-4 py-8">
 				{/* Welcome Section */}
 				<div className="mb-8">

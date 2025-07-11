@@ -37,14 +37,14 @@ export function Header() {
 					{/* Logo */}
 					<Link href="/" className="flex items-center space-x-2">
 						<Image
-							src="/assets/brasao.png"
+							src="/assets/brasao-sm.png"
 							alt="Brasão"
 							width={32}
-							height={32}
-							className="h-8 w-8"
+							height={35}
+							className="h-[35px] w-8"
 						/>
-						<span className="font-bold text-lg sm:text-lg md:text-xl lg:text-xl text-muted-foreground">
-							1ª Raquetada Faria
+						<span className="font-bold text-md sm:text-md md:text-xl lg:text-xl text-muted-foreground">
+							Raquetada Faria
 						</span>
 					</Link>
 
@@ -163,7 +163,7 @@ export function Header() {
 										signOut();
 										setMobileMenuOpen(false);
 									}}
-									className="flex w-full items-center space-x-2 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
+									className="flex w-full items-center space-x-2 rounded-md px-3 py-2 text-sm font-medium text-primary-foreground hover:text-foreground hover:bg-accent transition-colors"
 								>
 									<LogOut className="h-4 w-4" />
 									<span>Sair</span>

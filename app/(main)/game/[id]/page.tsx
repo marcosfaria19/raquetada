@@ -13,7 +13,6 @@ import {
 } from "lucide-react";
 import { useParams, useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
-import { Header } from "@/components/header";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -158,7 +157,6 @@ export default function GameDetailPage() {
 	if (loading) {
 		return (
 			<div className="min-h-screen bg-background">
-				<Header />
 				<div className="container mx-auto max-w-4xl px-4 py-8">
 					<Card className="loading-skeleton h-96" />
 				</div>
@@ -169,7 +167,6 @@ export default function GameDetailPage() {
 	if (!game) {
 		return (
 			<div className="min-h-screen bg-background">
-				<Header />
 				<div className="container mx-auto max-w-4xl px-4 py-8">
 					<Card>
 						<CardContent className="text-center py-12">
@@ -192,8 +189,6 @@ export default function GameDetailPage() {
 
 	return (
 		<div className="min-h-screen bg-background">
-			<Header />
-
 			<main className="container mx-auto max-w-4xl px-4 py-8">
 				{/* Back Button */}
 				<Button

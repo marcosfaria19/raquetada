@@ -5,7 +5,6 @@ import { ptBR } from "date-fns/locale";
 import { Award, Calendar, Target, TrendingUp, Trophy, Zap } from "lucide-react";
 import { useSession } from "next-auth/react";
 import { useCallback, useEffect, useState } from "react";
-import { Header } from "@/components/header";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -89,7 +88,6 @@ export default function ProfilePage() {
 	if (loading) {
 		return (
 			<div className="min-h-screen bg-background">
-				<Header />
 				<div className="container mx-auto max-w-4xl px-4 py-8">
 					<div className="grid grid-cols-1 md:grid-cols-3 gap-6">
 						<Card className="loading-skeleton h-64" />
@@ -104,7 +102,6 @@ export default function ProfilePage() {
 	if (!profile) {
 		return (
 			<div className="min-h-screen bg-background">
-				<Header />
 				<div className="container mx-auto max-w-4xl px-4 py-8">
 					<Card>
 						<CardContent className="text-center py-12">
@@ -124,8 +121,6 @@ export default function ProfilePage() {
 
 	return (
 		<div className="min-h-screen bg-background">
-			<Header />
-
 			<main className="container mx-auto max-w-6xl px-4 py-8">
 				{/* Profile Header */}
 				<Card className="mb-8">

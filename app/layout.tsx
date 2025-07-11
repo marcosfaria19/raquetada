@@ -13,7 +13,12 @@ export const metadata: Metadata = {
 	icons: {
 		icon: "/favicon.ico",
 	},
-	viewport: "width=device-width, initial-scale=1, maximum-scale=1",
+};
+
+export const viewport = {
+	width: "device-width",
+	initialScale: 1,
+	maximumScale: 1,
 };
 
 export default function RootLayout({
@@ -27,12 +32,11 @@ export default function RootLayout({
 				<SessionProvider>
 					<ThemeProvider
 						attribute="class"
-						defaultTheme="light"
+						defaultTheme="dark"
 						enableSystem={false}
 						disableTransitionOnChange={false}
 					>
-						{children}
-						<Toaster />
+						{children} <Toaster />
 					</ThemeProvider>
 				</SessionProvider>
 			</body>

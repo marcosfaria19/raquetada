@@ -3,7 +3,6 @@
 import { Award, Medal, Trophy } from "lucide-react";
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
-import { Header } from "@/components/header";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -59,7 +58,6 @@ export default function RankingPage() {
 	if (loading) {
 		return (
 			<div className="min-h-screen bg-background">
-				<Header />
 				<div className="container mx-auto max-w-4xl px-4 py-8">
 					<div className="space-y-4">
 						{[...Array(10)].map((_, i) => (
@@ -76,8 +74,6 @@ export default function RankingPage() {
 
 	return (
 		<div className="min-h-screen bg-background">
-			<Header />
-
 			<main className="container mx-auto max-w-4xl px-4 py-8">
 				{/* Header */}
 				<div className="mb-8 text-center flex flex-col items-center">

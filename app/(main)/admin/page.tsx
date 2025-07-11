@@ -14,7 +14,7 @@ import {
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { useCallback, useEffect, useState } from "react";
-import { Header } from "@/components/header";
+
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -167,7 +167,6 @@ export default function AdminPage() {
 	if (loading) {
 		return (
 			<div className="min-h-screen bg-background">
-				<Header />
 				<div className="container mx-auto max-w-4xl px-4 py-8">
 					<Card className="loading-skeleton h-64" />
 				</div>
@@ -178,7 +177,6 @@ export default function AdminPage() {
 	if (!isAdmin) {
 		return (
 			<div className="min-h-screen bg-background">
-				<Header />
 				<div className="container mx-auto max-w-4xl px-4 py-8">
 					<Card>
 						<CardContent className="text-center py-12">
@@ -200,8 +198,6 @@ export default function AdminPage() {
 
 	return (
 		<div className="min-h-screen bg-background">
-			<Header />
-
 			<main className="container mx-auto max-w-6xl px-4 py-8">
 				{/* Header */}
 				<div className="mb-8">
