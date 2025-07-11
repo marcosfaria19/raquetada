@@ -1,13 +1,13 @@
-
-import type { Config } from "tailwindcss"
+// tailwind.config.js
+import type { Config } from "tailwindcss";
 
 const config = {
   darkMode: ["class"],
   content: [
-    './pages/**/*.{ts,tsx}',
-    './components/**/*.{ts,tsx}',
-    './app/**/*.{ts,tsx}',
-    './src/**/*.{ts,tsx}',
+    "./pages/**/*.{ts,tsx}",
+    "./components/**/*.{ts,tsx}",
+    "./app/**/*.{ts,tsx}",
+    "./src/**/*.{ts,tsx}",
   ],
   prefix: "",
   theme: {
@@ -80,23 +80,30 @@ const config = {
           from: { opacity: "0", transform: "translateX(-100%)" },
           to: { opacity: "1", transform: "translateX(0)" },
         },
+        // Sua nova keyframe personalizada
+        "skeleton-pulse": {
+          "0%, 100%": { opacity: "1" },
+          "50%": { opacity: "0.5" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
         "fade-in": "fade-in 0.3s ease-out",
         "slide-in": "slide-in 0.3s ease-out",
+        "skeleton-pulse":
+          "skeleton-pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite",
       },
       fontFamily: {
         sans: ["Inter", "sans-serif"],
       },
       backgroundImage: {
-        'ocean-gradient': 'linear-gradient(135deg, #0EA5E9 0%, #3B82F6 100%)',
-        'sunset-gradient': 'linear-gradient(135deg, #F59E0B 0%, #EF4444 100%)',
+        "ocean-gradient": "linear-gradient(135deg, #0EA5E9 0%, #3B82F6 100%)",
+        "sunset-gradient": "linear-gradient(135deg, #F59E0B 0%, #EF4444 100%)",
       },
     },
   },
   plugins: [require("tailwindcss-animate")],
-} satisfies Config
+} satisfies Config;
 
-export default config
+export default config;

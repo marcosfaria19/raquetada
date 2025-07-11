@@ -1,5 +1,4 @@
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -51,6 +50,12 @@
   }
 }
 
+@layer utilities {
+  .loading-skeleton {
+    @apply bg-gray-200 dark:bg-gray-700 rounded animate-skeleton-pulse;
+  }
+}
+
 @layer base {
   * {
     @apply border-border;
@@ -61,8 +66,6 @@
 }
 
 @layer components {
-
-
   .btn-primary {
     @apply bg-ocean-gradient text-white px-6 py-3 rounded-lg font-semibold border-none cursor-pointer hover:shadow-lg transition-all duration-200 hover:scale-105;
   }
@@ -77,10 +80,6 @@
 
   .stat-card {
     @apply bg-gradient-to-br from-white to-gray-50 dark:from-gray-800 dark:to-gray-900 rounded-xl p-6 shadow-md border border-gray-200 dark:border-gray-700;
-  }
-
-  .loading-skeleton {
-    @apply animate-pulse bg-gray-200 dark:bg-gray-700 rounded;
   }
 }
 
