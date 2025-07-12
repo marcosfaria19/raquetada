@@ -16,7 +16,7 @@ export async function POST(
 
 		const { emoji } = await request.json();
 
-		const allowedEmojis = ["👏", "🔥", "⚡", "🏆", "💪"];
+		const allowedEmojis = ["👏", "🏆", "📦", "🎣"];
 		if (!emoji || !allowedEmojis.includes(emoji)) {
 			return NextResponse.json({ error: "Invalid emoji" }, { status: 400 });
 		}

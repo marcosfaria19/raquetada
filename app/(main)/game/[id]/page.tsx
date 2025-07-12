@@ -144,7 +144,7 @@ export default function GameDetailPage() {
   };
 
   // Updated reaction emojis to match the GameCard
-  const reactionEmojis = ["👏", "🪦", "📦", "🏆", "🎣"];
+  const reactionEmojis = ["👏", "📦", "🏆", "🎣"];
 
   const reactionCounts =
     game?.reactions?.reduce((acc, reaction) => {
