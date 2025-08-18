@@ -10,7 +10,7 @@
 [![Prisma](https://img.shields.io/badge/Prisma-6.7-2D3748?style=for-the-badge&logo=prisma)](https://prisma.io/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql)](https://www.postgresql.org/)
 
-[🚀 Demo ao Vivo](https://torneio-faria.vercel.app) • [📖 Documentação](#instalacao) • [🐛 Reportar Bug](https://github.com/marcosfaria19/raquetada/issues)
+[🚀 Demo ao Vivo](https://torneio-faria.vercel.app)
 
 </div>
 
