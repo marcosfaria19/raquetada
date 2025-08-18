@@ -6,7 +6,7 @@
 /out
 
 # Arquivos de ambiente
-.env*
+.env
 
 # Prisma
 /prisma/migrations/**/migration.sql
